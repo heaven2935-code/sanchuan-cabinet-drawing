@@ -45,6 +45,14 @@ doc = doc.replace(m2.group(0), '<link rel="icon" type="image/svg+xml" href="./lo
 SHIM = r'''<script>
 /* GitHub 版：代替 Claude 頁面能力。db＝本機 IndexedDB，downloads＝裝置存檔／分享，AI 繪圖在 LINE 裡交給 EMS */
 (function(){
+/* 從 LINE 聊天室畫好的圖打開（?d=編號&k=密鑰）：開啟前先把那張圖放進目前圖面（每張只帶入一次） */
+try{var Q=new URLSearchParams(location.search),QD=Q.get('d'),QK=Q.get('k');
+  if(QD&&QK&&!localStorage.getItem('sc-elv-imp-'+QD)){var x=new XMLHttpRequest();
+    x.open('GET','https://ems-line.onrender.com/api/elevation/drawing/'+encodeURIComponent(QD)+'?k='+encodeURIComponent(QK),false);x.send();
+    if(x.status===200){var sh=JSON.parse(x.responseText).data||{},nm=String(sh.name||'').slice(0,60);delete sh.name;delete sh.notes;
+      var pv=localStorage.getItem('sc-cab-proj');if(pv)localStorage.setItem('sc-cab-proj-prev',pv);
+      localStorage.removeItem('sc-cab-draft');localStorage.setItem('sc-cab-proj',JSON.stringify({v:2,id:'',name:nm,cur:0,sheets:[sh]}));
+      localStorage.setItem('sc-elv-imp-'+QD,'1')}}}catch(e){}
 try{if(localStorage.getItem('sc-cab-topi')===null)localStorage.setItem('sc-cab-topi','0')}catch(e){}
 function idb(){return new Promise(function(ok,no){var r=indexedDB.open('sc-cab',1);
   r.onupgradeneeded=function(){r.result.createObjectStore('docs')};r.onsuccess=function(){ok(r.result)};r.onerror=function(){no(r.error)}})}
