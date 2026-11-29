@@ -43,7 +43,7 @@ doc = doc.replace(m2.group(0), '<link rel="icon" type="image/svg+xml" href="./lo
 
 # 3. stand-in for the Claude runtime
 SHIM = r'''<script>
-/* GitHub 版：代替 Claude 頁面能力。db＝本機 IndexedDB，downloads＝裝置存檔／分享，AI 繪圖不提供 */
+/* GitHub 版：代替 Claude 頁面能力。db＝本機 IndexedDB，downloads＝裝置存檔／分享，AI 繪圖在 LINE 裡交給 EMS */
 (function(){
 try{if(localStorage.getItem('sc-cab-topi')===null)localStorage.setItem('sc-cab-topi','0')}catch(e){}
 function idb(){return new Promise(function(ok,no){var r=indexedDB.open('sc-cab',1);
@@ -77,7 +77,24 @@ var downloads={save:function(o){var name=o.filename||'download',blob=toBlob(o.da
   if(file&&navigator.canShare&&navigator.canShare({files:[file]})&&/iPhone|iPad|Android/i.test(navigator.userAgent))
     return navigator.share({files:[file]}).catch(function(e){if(e&&e.name==='AbortError')throw{code:'declined'};anchor()});
   anchor();return Promise.resolve()}};
-window.claude={use:function(n){return Promise.resolve(n==='db'?db:n==='downloads'?downloads:null)}};
+/* AI 繪圖：在 LINE（LIFF）裡打開時，交給 EMS 主機的 Claude；其他地方不提供 */
+var LIFF_ID='2012849803-OzyAL2BU',EMS_AI='https://ems-line.onrender.com/api/elevation/ai',liffP=null;
+function liffReady(){if(liffP)return liffP;liffP=new Promise(function(ok){
+  if(!/Line\//i.test(navigator.userAgent)&&!/liff/i.test(location.search+document.referrer)){ok(null);return}
+  var sc=document.createElement('script');sc.src='https://static.line-scdn.net/liff/edge/2/sdk.js';
+  sc.onload=function(){window.liff.init({liffId:LIFF_ID}).then(function(){ok(window.liff.isLoggedIn()?window.liff:null)}).catch(function(){ok(null)})};
+  sc.onerror=function(){ok(null)};document.head.appendChild(sc)});return liffP}
+function shrink(f){return new Promise(function(ok,no){var r=new FileReader();r.onerror=no;r.onload=function(){var im=new Image();im.onerror=no;im.onload=function(){
+  var k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+  c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok({media_type:'image/jpeg',data:c.toDataURL('image/jpeg',0.85).split(',')[1]})};im.src=r.result};r.readAsDataURL(f)})}
+function sample(L){return{limits:function(){return Promise.resolve({images:{maxCount:4,mediaTypes:['image/jpeg','image/png','image/webp','image/gif']}})},
+  json:function(prompt,opt){opt=opt||{};return Promise.all((opt.images||[]).map(shrink)).then(function(imgs){
+    return fetch(EMS_AI,{method:'POST',signal:opt.signal,headers:{'Content-Type':'application/json','Authorization':'Bearer '+(L.getIDToken()||'')},
+      body:JSON.stringify({prompt:prompt,images:imgs})})}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){
+      if(!r.ok){var d=j&&j.detail;throw{code:d==='not_granted'?'not_granted':d==='invalid_json'?'invalid_json':d==='sampling_disabled'?'sampling_disabled':'upstream_error'}}
+      return j.data})},function(e){if(e&&(e.name==='AbortError'||e.code==='cancelled'))throw{code:'cancelled'};throw e&&e.code?e:{code:'upstream_error'}})}}}
+window.claude={use:function(n){if(n==='sample')return liffReady().then(function(L){return L?sample(L):null});
+  return Promise.resolve(n==='db'?db:n==='downloads'?downloads:null)}};
 window.SC_GH=true;
 })();
 </script>
