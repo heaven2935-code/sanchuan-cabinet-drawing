@@ -2007,6 +2007,38 @@ html.npx #filePop #fBlank{display:block!important}
 /* (90) the page never scrolls or zooms */
 html.npx,html.npx body{overflow:hidden!important;overscroll-behavior:none;width:100%;height:100%}
 html.npx body{position:fixed;inset:0;touch-action:manipulation}
+
+/* ===== (91) 上手：操作提示、點數字改尺寸、櫃外｜櫃內、提示訊息不蓋住按鍵 ===== */
+#tip91{position:fixed;left:50%;transform:translateX(-50%);z-index:8;max-width:min(92vw,520px);width:max-content;padding:5px 12px;border-radius:999px;background:rgba(31,36,40,.9);border:1px solid #3b444c;color:#C7DAD3;font-size:12px;line-height:1.35;letter-spacing:.04em;text-align:center;pointer-events:none;opacity:0;transition:opacity .35s;white-space:normal}
+#tip91.on{opacity:1}#tip91 b{color:#5FB6C2;font-weight:700}
+@media (prefers-reduced-motion:reduce){#tip91{transition:none}}
+html:not(.land) #toast{bottom:auto!important;top:calc(var(--topi,0px) + 106px)}
+#pvIO .io{white-space:nowrap;display:inline-block;flex:none;letter-spacing:.06em}#pvIO i{font-style:normal;color:#6d767d;font-weight:600}#pvIO i.on{color:#5FB6C2;font-weight:700}#pvIO em{font-style:normal;color:#4a535b;margin:0 1px}
+html.land #pvIO i:not(.on),html.land #pvIO em{display:none}html.land #pvIO i.on{color:inherit}
+#coach91{position:fixed;inset:0;z-index:70;background:rgba(15,18,20,.72);display:flex;align-items:center;justify-content:center;padding:20px}
+#coach91[hidden]{display:none}
+#coach91 .cc{width:min(340px,100%);background:#1F2428;border:1px solid #6B7780;border-radius:6px;padding:18px 18px 16px;color:#F0F1EE;font-family:inherit}
+#coach91 h3{margin:0 0 12px;font-size:17px;font-weight:700;letter-spacing:.08em}
+#coach91 ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+#coach91 li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;font-size:14px;line-height:1.5;color:#C7DAD3}
+#coach91 li svg{width:28px;height:28px;fill:none;stroke:#5FB6C2;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#coach91 li b{color:#F0F1EE}
+#coach91 button{margin-top:16px;width:100%;height:44px;border:1.6px solid #5FB6C2;border-radius:4px;background:transparent;color:#5FB6C2;font:inherit;font-size:15px;font-weight:700;letter-spacing:.2em}
+
+/* ===== (92) 開啟畫面整理 ===== */
+#bbar92{display:none}
+html.npx.simp:not(.land) #bbar92{display:block;position:fixed;left:0;right:0;bottom:0;height:calc(100px + env(safe-area-inset-bottom,0px));background:#1F2428;border-top:1px solid #333b42;z-index:4;pointer-events:none}
+html.npx.simp:not(.land) .name{background:#1F2428!important;border-bottom:1px solid #333b42!important;padding:7px 10px 7px 12px!important;align-items:center}
+html.npx.simp.topi:not(.land) .name::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:var(--topi);background:#1F2428}
+html.npx.simp:not(.land) .nm .brand i,html.npx.simp:not(.land) .nm .brand em{display:none!important}
+html.npx.simp:not(.land) .nm{gap:10px!important}
+html.npx.simp:not(.land) .name #fName{height:34px;box-sizing:border-box;border:1px dashed #3B444C!important;border-radius:4px!important;background:transparent!important;padding:0 10px!important;font-size:15px!important;color:#F0F1EE}
+html.npx.simp:not(.land) .name #fName:focus{border:1.6px solid #5FB6C2!important;outline:0}
+html.npx.simp:not(.land) .name #fName::placeholder{color:#8A959D}
+#dw #pgr{opacity:.4}
+#dw #rul{opacity:.62}
+#cOv .ovm{--om:26px}
+html.npx.simp:not(.land) .stage{margin-top:var(--tb92,0px)!important}
 </style>
 </head>
 <body>
@@ -2022,8 +2054,8 @@ html.npx body{position:fixed;inset:0;touch-action:manipulation}
       <span class="en">Cabinet Elevation</span>
     </header>
 
-    <div class="name"><label class="nm"><span class="brand" id="brand"><svg class="lg" viewBox="0 0 1059 1059" role="img" aria-label="三川工方"><defs><linearGradient id="lgA" gradientUnits="userSpaceOnUse" x1="262" y1="258" x2="792" y2="788"><stop offset="0" stop-color="#2D53B2"/><stop offset="1" stop-color="#68C1D8"/></linearGradient></defs><path d="M289 254L530 14L591 75L350 315ZM393 355L633 114L694 175L454 415ZM485 444L726 204L787 265L546 505ZM190 348L431 589L491 528L251 287ZM750 350L991 590L1051 529L811 289ZM99 437L339 677L400 617L160 376ZM655 442L896 682L957 621L716 381ZM8 528L248 769L309 708L69 468ZM564 532L805 772L865 711L625 471ZM283 802L523 562L584 623L344 863ZM374 893L614 652L675 713L435 953ZM468 985L708 744L769 805L529 1045Z" fill="url(#lgA)"/></svg><b>三川工方</b><i></i><em>櫃體立面圖</em></span><input id="fName" maxlength="60" placeholder="輸入檔名" aria-label="檔案名稱（案名）"></label><button id="mkExit" hidden aria-label="結束標註">標註中 ✕</button><button id="hmBtn" aria-label="選單" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><span id="viewSlot"><div class="seg" id="viewSeg" role="group" aria-label="看哪一張圖"><button id="vOut" aria-pressed="true">櫃外</button><button id="vIn" aria-pressed="false">櫃內</button></div></span><span id="fileBtns"><button id="fileBtn" aria-expanded="false" aria-controls="filePop">檔案</button><button id="moreBtn" aria-expanded="false" aria-controls="morePop">檢視</button></span><span id="nameSlot"></span></div>
-    <div id="topbar"><span id="tbSeg"></span><button id="tbSize" aria-pressed="false">尺寸</button><button id="tbMark" aria-pressed="false">標註</button><span id="tbFile"></span><button id="tbCut">拆料清單</button><button id="tbSimp">極簡模式</button><button id="tbLay">按鍵位置</button><button id="tbPh">放進照片</button></div>
+    <div class="name"><label class="nm"><span class="brand" id="brand"><svg class="lg" viewBox="0 0 1059 1059" role="img" aria-label="三川工方"><defs><linearGradient id="lgA" gradientUnits="userSpaceOnUse" x1="262" y1="258" x2="792" y2="788"><stop offset="0" stop-color="#2D53B2"/><stop offset="1" stop-color="#68C1D8"/></linearGradient></defs><path d="M289 254L530 14L591 75L350 315ZM393 355L633 114L694 175L454 415ZM485 444L726 204L787 265L546 505ZM190 348L431 589L491 528L251 287ZM750 350L991 590L1051 529L811 289ZM99 437L339 677L400 617L160 376ZM655 442L896 682L957 621L716 381ZM8 528L248 769L309 708L69 468ZM564 532L805 772L865 711L625 471ZM283 802L523 562L584 623L344 863ZM374 893L614 652L675 713L435 953ZM468 985L708 744L769 805L529 1045Z" fill="url(#lgA)"/></svg><b>三川工方</b><i></i><em>櫃體立面圖</em></span><input id="fName" maxlength="60" placeholder="未命名圖面" aria-label="檔案名稱（案名）"></label><button id="mkExit" hidden aria-label="結束標註">標註中 ✕</button><button id="hmBtn" aria-label="選單" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><span id="viewSlot"><div class="seg" id="viewSeg" role="group" aria-label="看哪一張圖"><button id="vOut" aria-pressed="true">櫃外</button><button id="vIn" aria-pressed="false">櫃內</button></div></span><span id="fileBtns"><button id="fileBtn" aria-expanded="false" aria-controls="filePop">檔案</button><button id="moreBtn" aria-expanded="false" aria-controls="morePop">檢視</button></span><span id="nameSlot"></span></div>
+    <div id="topbar"><span id="tbSeg"></span><button id="tbSize" aria-pressed="false">尺寸</button><button id="tbMark" aria-pressed="false">標註</button><span id="tbFile"></span><button id="tbCut">拆料清單</button><button id="tbSimp">極簡模式</button><button id="tbLay">按鍵位置</button><button id="tbPh">放進照片</button><a id="tbPlan" href="https://claude.ai/artifact/RMtPBoEiPeXbGKPqMQFNTj" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box;white-space:nowrap;cursor:pointer">平面圖 ↗</a></div>
     <div id="fileSlot"></div>
 
     <div id="urSlot"></div>
@@ -2132,7 +2164,7 @@ html.npx body{position:fixed;inset:0;touch-action:manipulation}
     </section>
     <div id="editHome" hidden><div class="btns"><button id="ehDraw" aria-pressed="false">畫線</button></div><p class="note" id="ehNote">還沒選取要編輯的格子或線：把準星移過去，按「選取」。</p><div id="quickCols" hidden><span>直接分成</span><button data-qc="2">2 區</button><button data-qc="3">3 區</button><button data-qc="4">4 區</button><button data-qc="5">5 區</button><button data-qc="6">6 區</button></div><div id="cabOps"><p class="fh">整個櫃體</p><div class="btns"><button id="ehEven">各區均分</button><button id="ehMirror">左右鏡射</button></div><p class="fh">櫃體種類（決定側板和頂底板誰夾誰）</p><div class="seg" id="ctSeg" role="group"><button data-ct="tall">高櫃：側板夾頂底板</button><button data-ct="low">矮櫃：頂底板夾側板</button></div></div></div>
     <ol id="startTip" hidden><li><b>1</b><span>上面「尺寸」：輸入總寬、總高、踢腳板。</span></li><li><b>2</b><span>點一格按「選取」，旁邊出現「直分隔」「橫分隔」：先出現預覽線，位置對了按「確定」。也可以先用「直接分成幾區」。</span></li><li><b>3</b><span>準星移到格子上按「選取」，再選門片、抽屜、層板。</span></li></ol>
-    <div id="viewPanel" class="ed" hidden><p class="fh" style="margin-top:0">圖面</p><div class="fg g4"><button id="gridBtn" aria-pressed="false" aria-label="格線">格線</button><button id="darkBtn" aria-pressed="false">黑底</button><button id="pvBtn" aria-label="預覽成品圖">預覽</button><button id="landBtn" aria-pressed="false">橫屏</button><button id="topiBtn" aria-pressed="true">上方留空</button><button id="lblBtn" aria-pressed="false">格子寫尺寸</button><button id="swBtn" aria-pressed="false">開門線</button><button id="rulBtn" aria-pressed="true">刻度</button><button id="p3Btn" aria-pressed="false">立體</button><button id="eyeBtn">視高 170</button><button id="simBtn" aria-pressed="false">極簡模式</button><button id="datBtn" aria-pressed="false">基準：左</button></div><p class="fh">其他</p><div class="fg g3"><button id="xBg">底圖</button><button id="viewBtn" aria-label="設定">設定</button><button id="gestBtn">手勢設定</button><button id="xHelp">使用說明</button></div><p class="note" style="font-size:13px;margin:10px 0 0">在「檢視」裡點圖面不會選到東西，可以放心拖動、縮放。要修改請按左邊的「編輯」。</p></div>
+    <div id="viewPanel" class="ed" hidden><p class="fh" style="margin-top:0">圖面</p><div class="fg g4"><button id="gridBtn" aria-pressed="false" aria-label="格線">格線</button><button id="darkBtn" aria-pressed="false">黑底</button><button id="pvBtn" aria-label="預覽成品圖">預覽</button><button id="landBtn" aria-pressed="false">橫屏</button><button id="topiBtn" aria-pressed="true">上方留空</button><button id="lblBtn" aria-pressed="false">格子寫尺寸</button><button id="swBtn" aria-pressed="false">開門線</button><button id="rulBtn" aria-pressed="true">刻度</button><button id="p3Btn" aria-pressed="false">立體</button><button id="eyeBtn">視高 170</button><button id="simBtn" aria-pressed="false">極簡模式</button><button id="datBtn" aria-pressed="false">基準：左</button></div><p class="fh">其他</p><div class="fg g3"><button id="xBg">底圖</button><button id="viewBtn" aria-label="設定">設定</button><button id="gestBtn">手勢設定</button><button id="tipBtn" aria-pressed="true">操作提示</button><button id="xHelp">使用說明</button></div><p class="note" style="font-size:13px;margin:10px 0 0">在「檢視」裡點圖面不會選到東西，可以放心拖動、縮放。要修改請按左邊的「編輯」。</p></div>
     <p class="hint" id="edHint"></p>
     </div>
     <div id="deck"></div>
@@ -2154,27 +2186,19 @@ html.npx body{position:fixed;inset:0;touch-action:manipulation}
 <div id="help" hidden><div id="helpBox" role="dialog" aria-label="使用說明">
   <div class="qeh"><b>使用說明</b><button id="helpX" class="pri">關閉</button></div>
   <dl>
-    <dt>上面</dt><dd>尺寸、檢視、檔案。右上角那一顆是分頁：點它可以切換、新增、改名、複製、刪除分頁。</dd>
-    <dt>下面</dt><dd>由上到下：一條標線、圓盤和它左右各三顆按鍵、最下面一排「看圖｜櫃體｜標註」。</dd>
-    <dt>圓盤</dt><dd>在中間拖動是移動準星；手指拖出圓盤外面也沒關係，不會按到旁邊的鍵。圓環上有四顆：上面「選取」、左邊「返回」、右邊「移動」、下面「視角」。</dd>
-    <dt>選取</dt><dd>點圖面只是把準星移過去，指到的東西會亮起來；<b>按圓盤上面的「選取」才算選到</b>，這樣不會誤觸。選到之後，左右的按鍵會自動換成「櫃體」那一組。選別的東西會直接換過去。分隔、移動進行中，這一顆會變成「確定」。</dd>
-    <dt>返回</dt><dd>每按一下退一步：分隔或移動進行中、或剛選到東西還沒改它，這一顆是「取消」；其他時候是復原上一步。</dd>
-    <dt>看圖｜櫃體｜標註</dt><dd>最下面三顆，切換圓盤左右的按鍵。<br><b>看圖</b>的按鍵都搬走了：「微調」是點一下圓盤正中心，再點一下收起（準星四周出現三角形和步距鍵，預設一步 5 公分，點步距鍵換 1／5／10／50 公釐；再按一次全部收起）；「還原」和「櫃外／櫃內」在圖面右下角（縮放用兩指）；基準左／右在「檢視」裡。<br><b>櫃體</b>會改到櫃子：刪除、編輯、多選、重做；選到一格時才多出直分隔、橫分隔（線只能移動、刪除，所以選線時不出現）。<br><b>標註</b>是在圖上另外畫：直線、方框、量尺、文字、圓形、更多。</dd>
-    <dt>基準、刻度</dt><dd>準星往下的那條線量到地面，往基準邊的那條線量到櫃體外側，箭頭就指在地面和側板上，數字寫在線上。基準在「檢視」切換左或右：靠右牆的櫃子切到右邊，下面的刻度改成從右邊量，直的刻度也移到左邊。刻度是整條軌道，手指按在軌道上任何地方滑動，準星就往同一個方向移，不用按到圓點。</dd>
-    <dt>標線</dt><dd>圓盤上面那一條，中間是準星。平常顯示準星離左邊（L）、右邊（R）那條線多遠。選到一條線或一片層板時，顯示它到兩邊的距離（橫的線是上、下），數字外面有虛線框，可以直接點來改。</dd>
-    <dt>直分隔、橫分隔</dt><dd>先選一格才會出現。按了不會馬上切：預覽線先出現在那一格的正中間，兩邊尺寸一樣。位置對就直接按「確定」；要偏一點，移動準星再按「確定」。位置對了，按「確定」或再按一次同一顆都可以；要放棄按「返回」。</dd>
-    <dt>移動</dt><dd>選到的線或層板會變青藍，正中間有兩個三角形指著它，按住那裡可以直接拖。先選一條線（或一片層板），按圓環右邊的「移動」，把準星移到新的位置，圖上有預覽線和兩邊的距離，再按「確定」。也可以直接改標線上的數字。按了「移動」以後，刻度上淡青色的那一段是這條線能移動的範圍（兩旁至少留 50；直的線看下面的刻度，橫的線看左邊的刻度），預覽線跟著準星走，按「確定」或再按一次「移動」就移過去，「返回」取消。移動層板時，靠近隔壁那一區的層板高度會自動吸過去，預覽線會延伸到隔壁那一格。</dd>
-    <dt>刪除</dt><dd>刪掉選到的東西（線、層板、格子）。要先選取。刪線是兩邊併成一格。</dd>
-    <dt>編輯</dt><dd>選到格子後按「編輯」，圓盤的位置會換成選單：選它是門片、抽屜、層板、空櫃或封板，下面是那一種的選項；複製、貼上、整區的加一區和刪除也在裡面。上面有「選格」可以直接換一格。改好按右上角的「完成」，回到圓盤。沒選東西時按「編輯」，可以把空白櫃體直接分成幾區。</dd>
-    <dt>多選</dt><dd>按「多選」後直接點幾格；圓盤的位置會出現合併、均分寬、均分高這些按鍵，選到不同區的層板格時有「層板對齊」。按「完成」結束多選。</dd>
-    <dt>尺寸</dt><dd>另外開一頁，把這一張的數字全部列出來：總高、總寬、板厚、踢腳板，每一區的寬，每一格的高、各層淨高、每個抽屜的高，都可以直接改，上面的圖會跟著變。按「完成」回到圖面。不開這一頁也能改：圖上的尺寸數字可以點；選到一條線，標線上的數字可以改。</dd>
-    <dt>標註</dt><dd>不會改到櫃體。進入標註後，圖面左上角有顏色和線條粗細（－／＋），隨時可以換。按最下面的「標註」，再點左右的工具：把準星移到第一點按「選取」，再移到第二點按「確定」。畫好的可以再改：準星移到它上面按「選取」，再把準星移到它的一端按「選取」、移到新位置按「確定」；整個搬用「移動」。「更多」裡有箭頭、畫筆、螢光筆（這兩種直接用手指畫）、顏色、粗細、全部清除，選到的標註也在這裡刪除。按「看圖」或「櫃體」就離開標註。</dd>
-    <dt>視角</dt><dd>「視角」開著時圓盤移動的是畫面，準星留在圖上原本的位置。</dd>
-    <dt>圖面</dt><dd>單指在圖上拖＝移動準星（跟著手指的方向走，手指不會蓋住準星）；單指點一下＝準星跳過去；兩指拖＝移動畫面；兩指開合＝縮放。</dd>
-    <dt>手勢</dt><dd>在圖紙上：<b>兩指點一下</b>＝復原；<b>三指點一下</b>＝重做；<b>點兩下</b>＝還原（回到整張圖）；<b>空白處長按</b>＝預設不用。每一個都可以在「檢視 › 手勢設定」改成別的功能，或設成不使用。設定記在這支手機上。</dd>
-    <dt>檢視</dt><dd>格線、預覽、橫屏、底圖。預覽和匯出的圖固定是白底。</dd>
-    <dt>檔案</dt><dd>存檔、開舊圖、新檔案（先選常用尺寸或自己輸入寬、高、踢腳板）、櫃體樣式、AI 繪圖、匯出。</dd>
-    <dt>橫屏</dt><dd>按鍵排在左邊一排，功能一樣，但沒有圓盤和三組切換：「標註」在右上，分頁在圖面左上角，選到東西後的選項在右邊。</dd>
+    <dt>最快上手</dt><dd><b>點什麼，就改什麼。</b>點一格 → 下面出現它的選項；點一條線 → 下面出現它到兩邊的距離；點尺寸數字 → 直接輸入新的數字。點櫃體外面的空白＝取消選取。</dd>
+    <dt>格子</dt><dd>點一格，下面的面板可以選門片、抽屜、層板、空櫃、封板，以及那一種的選項（單開／對開、把手、數量）。「＋立板」「＋橫隔」把這一格從正中間分開，「等分」平均分成幾格；「合併」「刪除」「整區」也在這裡。改好按「完成」，或直接點別格換過去。有層板或一疊抽屜的格子，第一下選到的是那一層／那一個抽屜，同一個地方再點一次是整格。</dd>
+    <dt>線、層板</dt><dd>點一條線或一片層板，它會變青藍色，下面出現它到兩邊的距離（直的線是 L／R，橫的線是上／下）。三種改法：① 直接點那兩個數字輸入；② 按住這條線不放，跟著手指拖，放開後按「確定」；③ 按「移動」，把準星移到新位置再按「確定」。「刪除」會把線拿掉，兩邊併成一格。「編輯」打開這條線的完整設定（兩區之間用雙板或單板、換選別條線）。</dd>
+    <dt>尺寸數字</dt><dd>圖上的總寬、總高、踢腳板、每一區的寬、每一格的高，點數字就能直接改。要一次看全部的數字，開右上角 ☰ 裡的「尺寸」。</dd>
+    <dt>多選</dt><dd>在一格上長按，手指不放拖過其他格子就一起選；放開後還可以再點格子加入。下面會出現合併、均分這些按鍵。</dd>
+    <dt>準星、選取、微調</dt><dd>手指點不準的時候用：單指在圖上拖，準星會跟著移動（手指不會蓋住它）；下方和旁邊的刻度也可以拖。準星指到要的東西後按下面的「選取」。「微調」叫出圓盤，一步一步移動準星。</dd>
+    <dt>返回</dt><dd>左下角那一顆。動作做到一半、或剛選到東西時是「取消」，其他時候是復原上一步。</dd>
+    <dt>看圖</dt><dd>兩指拖＝移動畫面；兩指開合＝縮放；「還原」回到整張圖。「櫃外｜櫃內」亮著的是現在看的那一面，點一下切換。</dd>
+    <dt>手勢</dt><dd>在圖紙上：<b>兩指點一下</b>＝復原；<b>三指點一下</b>＝重做；<b>點兩下</b>＝還原。每一個都可以在「檢視 › 手勢設定」改。</dd>
+    <dt>☰ 選單</dt><dd>尺寸、檢視、拆料清單、檔案（存檔、開舊圖、新檔案、櫃體樣式、AI 繪圖、匯出）、放進照片、分頁、標註、按鍵位置。</dd>
+    <dt>標註</dt><dd>不會改到櫃體。☰ 裡按「標註」進入，在上面那一條選工具、顏色，在圖上按住拖曳就畫出來；畫好的可以再點選來修改或刪除。點右上角「標註中 ✕」離開。</dd>
+    <dt>狀態列、抽屜選單</dt><dd>圖面上方那一條是狀態列，左邊邊緣的小箭頭是抽屜選單，裡面的按鍵和位置都可以自己調整（☰ ›「按鍵位置」，或長按按鍵 2 秒後拖動）。</dd>
+    <dt>操作提示</dt><dd>圖面下方那一行小字會告訴你現在可以做什麼，幾秒後自己消失。不需要的話在「檢視 › 操作提示」關掉。</dd>
   </dl>
 </div></div>
 <div id="shbar" hidden aria-label="分頁清單">
@@ -2287,7 +2311,7 @@ const INS={shelf:'層板',rod:'吊衣桿',idrawer:'內抽'};
 const ANN={dim:'量尺',line:'直線',arrow:'箭頭',rect:'方框',circle:'圓圈',pen:'手繪線',hl:'螢光筆',text:'文字'};
 const DRW=200,MIN=50,MAXW=12000,MAXH=6000,GMIN=30;
 const DEFAULT_RULES='單位一律公釐（mm）。\n板厚 18。\n沒有特別說明時，踢腳板高 100。\n門片單片寬度超過 600 時改成對開。\n沒有說明抽屜數量時，每個抽屜高約 200。\n開放層板沒有說明片數時，放 1 片。\n門片裡面沒有說明時，放層板，大約每 400 一片。';
-const XPAL={ink:'#1c1b19',sub:'#5f5247',mute:'#8d867a',sheet:'#ffffff',tint:'#f1ede6',accent:'#b4583c'};
+const XPAL={ink:'#1c1b19',sub:'#5f5247',mute:'#8d867a',sheet:'#ffffff',tint:'#e2dacd',cab:'#f1ede6',lw:1.6,accent:'#b4583c'};
 const clamp=(v,a,b)=>Math.min(Math.max(v,a),b);
 const r10=v=>Math.round(v/10)*10;
 const num=(v,d)=>{const n=Math.round(parseFloat(v));return Number.isFinite(n)?n:d};
@@ -2306,8 +2330,13 @@ function dIncl(s){return s&&(s.Dd!=null?!!s.Dd:s.cat==='wd')}
 function dFin(s){return s&&s.D>0?s.D:dDef(s)}
 function krOf(s){return s&&s.kr!=null?s.kr:50}
 function p3On(){return vpGet('p3',false)}
+/* (93) 立體的角度：f 正面、l 從左邊斜看、r 從右邊斜看。眼睛離櫃面 1800、視高 eyeH() */
+function p3Ang(){try{const v=localStorage.getItem('sc-cab-p3a');return v==='l'||v==='r'?v:'f'}catch(e){return 'f'}}
+function p3Par(st){const Df=Math.max(100,dFin(st)||560),FD=1800,a=p3Ang(),off=Math.max(700,Math.min(1400,st.W*.4));
+  return{FD,k:FD/(FD+Df),vx:a==='l'?-off:a==='r'?st.W+off:st.W/2,vy:st.H-eyeH()}}
+function p3Ext(st){if(!p3On())return{l:0,r:0,t:0};const P=p3Par(st),m=1-P.k;return{t:P.vy<0?-P.vy*m:0,l:P.vx<0?-P.vx*m:0,r:P.vx>st.W?(P.vx-st.W)*m:0}}
 /* every opening you can look into (open cells; with 櫃內 also the spaces behind the doors), with its back panel seen from the eye height */
-function p3Boxes(st,inV){const T=st.T||18,Df=dFin(st)||560,dep=Math.max(80,Df-(dIncl(st)?T:0)-4),FD=1200,k=FD/(FD+dep),vx=st.W/2,vy=st.H-eyeH(),out=[],
+function p3Boxes(st,inV){const T=st.T||18,Df=dFin(st)||560,dep=Math.max(80,Df-(dIncl(st)?T:0)-4),FD=1800,k=FD/(FD+dep),vx=p3Par(st).vx,vy=st.H-eyeH(),out=[],
     Q=(x,y)=>[vx+(x-vx)*k,vy+(y-vy)*k],box=(x0,y0,w,h)=>{if(w<20||h<20)return;const x1=x0+w,y1=y0+h,c=[[x0,y0],[x1,y0],[x1,y1],[x0,y1]];out.push({R:[x0,y0,x1,y1],c,b:c.map(q=>Q(q[0],q[1]))})},
     spaces=(sx,sw,top,bot,x)=>{const g=gapsOf(x,bot-top,T);let sy=top;g.forEach(v=>{box(sx,sy,sw,v);sy+=v+T})};
   let cx=0;st.cols.forEach((col,ci)=>{let y=0;col.parts.forEach((p,pi)=>{const PI=pinS(st,ci,pi),ix=cx+PI.l,iw=col.w-PI.l-PI.r,h=p.h;
@@ -2408,7 +2437,7 @@ function normalize(d,notes){
     const ps=Array.isArray(c.parts)&&c.parts.length?c.parts.slice(0,12):[{t:'door',h:body}];
     return{w,jn:c.jn==='d'||c.jn==='s'?c.jn:undefined,parts:ps.map(p=>{p=p||{};const t=TYPES[p.t]?p.t:'door',h=Math.max(1,num(p.h,300));
       const lim=t==='door'?[1,2]:t==='open'?[0,10]:[1,10];
-      const q={t,h,n:clamp(num(p.n,defN(t,w,h)),lim[0],lim[1]),hinge:p.hinge==='R'?'R':'L'};if((t==='door'||t==='drawer')&&(p.pull==='groove'||p.pull==='none')){q.pull=p.pull;if(p.pull==='groove'){q.gp=['s','t','b'].includes(p.gp)?p.gp:(t==='door'?'s':'t');q.gw=clamp(num(p.gw,30),5,120)}}
+      const q={t,h,n:clamp(num(p.n,defN(t,w,h)),lim[0],lim[1]),hinge:p.hinge==='R'?'R':'L'};if((t==='door'||t==='drawer')&&(p.pull==='groove'||p.pull==='none')){q.pull=p.pull;if(p.pull==='groove'){q.gp=['s','t','b'].includes(p.gp)?p.gp:(t==='door'?'s':'t');q.gw=clamp(+p.gw===30&&!p.gwv?22:num(p.gw,22),5,120);q.gwv=1}}
       if(t==='door'&&Array.isArray(p.ins)&&p.ins.length)q._ins=p.ins;if(t==='open'){keepGs(q,p.gs);if(p.fx)q.fx=true}return q})}});
   src.forEach((c,i)=>{if(c&&c.lock&&o.cols[i])o.cols[i].lock=true});
   const sw=sum(o.cols,'w');
@@ -2435,7 +2464,7 @@ function normalize(d,notes){
 const hasDoor=st=>st.cols.some(c=>c.parts.some(p=>p.t==='door'));
 function annOf(st,v){if(st.kind==='free')v='out';const l=[];(st.ann||[]).forEach((a,i)=>{if((a.v||'out')===v)l.push({a,i})});return l}
 
-function wallExt(st){const q=st.wall;if(!q||q.on===false)return{l:0,r:0,t:0};return{l:Math.max(0,q.ox),r:Math.max(0,q.w-q.ox-st.W),t:Math.max(0,q.h-st.H)}}
+function wallExt(st){const q=st.wall,E=p3Ext(st);if(!q||q.on===false)return E;return{l:Math.max(0,q.ox,E.l),r:Math.max(0,q.w-q.ox-st.W,E.r),t:Math.max(0,q.h-st.H,E.t)}}
 function wallItems(st){const q=st.wall;if(!q||q.on===false)return[];return q.items.map((it,i)=>{const x=(q.flip?q.w-it.x-it.w:it.x)-q.ox,y=st.H-it.a-it.h,ox=Math.min(st.W,x+it.w)-Math.max(0,x),oy=Math.min(st.H,y+it.h)-Math.max(0,y);
   return{i,k:it.k,x,y,w:it.w,h:it.h,a:it.a,hit:ox>0&&oy>0?{w:Math.round(ox),h:Math.round(oy)}:null}})}
 const WNAME={win:'窗',door:'門',open:'開口'};
@@ -2661,19 +2690,20 @@ function geom(st,o){
     {const go=st.dat==='R'?((st.W%gr)+gr)%gr:0;for(let v=Math.ceil((b[0]-go)/gr)*gr+go;v<=b[2];v+=gr)G.push({t:'l',x1:v,y1:b[1],x2:v,y2:b[3],c:(st.dat==='R'?st.W-v:v)%500?'gd':'gD'})}
     for(let k=Math.ceil((st.H-b[3])/gr)*gr;k<=st.H-b[1];k+=gr)G.push({t:'l',x1:b[0],y1:st.H-k,x2:b[2],y2:st.H-k,c:k%500?'gd':'gD'});
     if(o.rule)RU=rulerPrims(st,S,b,gr)}
-  const dimH=(a,b,y,s,side,low,d,hc)=>{const n0=A.length;L(a,y,b,y,'dim');[a,b].forEach(v=>{L(v-tk,y+tk,v+tk,y-tk,'dim');side==='top'?L(v,-fs*.5,v,y-fs*.45,'dim'):L(v,st.H+rh+fs*.5,v,y+fs*.45,'dim')});
+  const SH=o.p3!==false&&p3On()&&!o.bare?p3Ext(st):{l:0,r:0,t:0};
+  const dimH=(a,b,y,s,side,low,d,hc)=>{const n0=A.length;L(a,y,b,y,'dim');[a,b].forEach(v=>{L(v-tk,y+tk,v+tk,y-tk,'dim');side==='top'?L(v,-fs*.5-SH.t,v,y-fs*.45,'dim'):L(v,st.H+rh+fs*.5,v,y+fs*.45,'dim')});
     TX((a+b)/2,side==='top'?y-fs*.5:y+fs*(low?2.45:1.3),s,'dm',null,null,d,hc);if(hc)for(let i=n0;i<A.length;i++)A[i].col=hc};
-  const dimV=(a,b,xx,s,side,d,hc)=>{const n0=A.length;L(xx,a,xx,b,'dim');[a,b].forEach(v=>{L(xx-tk,v+tk,xx+tk,v-tk,'dim');side==='left'?L(-fs*.5,v,xx-fs*.45,v,'dim'):L(st.W+rw+fs*.5,v,xx+fs*.45,v,'dim')});
+  const dimV=(a,b,xx,s,side,d,hc)=>{const n0=A.length;L(xx,a,xx,b,'dim');[a,b].forEach(v=>{L(xx-tk,v+tk,xx+tk,v-tk,'dim');side==='left'?L(-fs*.5-SH.l,v,xx-fs*.45,v,'dim'):L(st.W+rw+fs*.5+SH.r,v,xx+fs*.45,v,'dim')});
     TX(side==='left'?xx-fs*.6:xx+fs*.6,(a+b)/2+fs*.35,s,'dm',side==='left'?'end':'start',null,d,hc);if(hc)for(let i=n0;i<A.length;i++)A[i].col=hc};
-  if(!hideW)dimH(0,st.W,-fs*2.2,String(st.W),'top',false,{d:'W'},hiW?hcol:null);
+  if(!hideW)dimH(0,st.W,-fs*2.2-SH.t,String(st.W),'top',false,{d:'W'},hiW?hcol:null);
   x=0;let low=false;
   st.cols.forEach((c,ci)=>{const s=String(c.w),tight=c.w/S<s.length*6.8+8;low=tight?!low:false;if(!hideW)dimH(x,x+c.w,st.H+rh+fs*1.6,s,'bot',tight&&low,{d:'cw',dc:ci},HW.has(ci)?hcol:null);
     if(c.lock&&it&&!hideW){const ty=st.H+rh+fs*1.6+fs*(tight&&low?2.45:1.3),lx=x+c.w/2-s.length*fs*.31-fs*.8;A.push({t:'r',x:lx,y:ty-fs*.5,w:fs*.5,h:fs*.42,c:'lk'},{t:'p',pts:[[lx+fs*.1,ty-fs*.5],[lx+fs*.1,ty-fs*.76],[lx+fs*.4,ty-fs*.76],[lx+fs*.4,ty-fs*.5]],c:'lks'})}
     x+=c.w});
-  if(!hideH)dimV(0,st.H,-fs*1.6,String(st.H),'left',{d:'H'},hiH?hcol:null);
+  if(!hideH)dimV(0,st.H,-fs*1.6-SH.l,String(st.H),'left',{d:'H'},hiH?hcol:null);
   const dci=clamp(o.dimCol==null?st.cols.length-1:o.dimCol,0,st.cols.length-1),dc=st.cols[dci];
-  let y=0;dc.parts.forEach((p,pi)=>{const ins=inV&&p.t==='door'&&p.ins?p.ins:null;(ins||[p]).forEach((s,si)=>{if(!hideH)dimV(y,y+s.h,st.W+rw+fs*1.6,String(s.h),'right',{d:'ph',dc:dci,dp:pi,ds:ins?si:null},HP.has(dci+'/'+pi+(ins?'/'+si:''))?hcol:null);y+=s.h})});
-  if(st.kick>0&&!hideH)dimV(body,st.H,st.W+rw+fs*1.6,String(st.kick),'right',{d:'K'},hiK?hcol:null);
+  let y=0;dc.parts.forEach((p,pi)=>{const ins=inV&&p.t==='door'&&p.ins?p.ins:null;(ins||[p]).forEach((s,si)=>{if(!hideH)dimV(y,y+s.h,st.W+rw+fs*1.6+SH.r,String(s.h),'right',{d:'ph',dc:dci,dp:pi,ds:ins?si:null},HP.has(dci+'/'+pi+(ins?'/'+si:''))?hcol:null);y+=s.h})});
+  if(st.kick>0&&!hideH)dimV(body,st.H,st.W+rw+fs*1.6+SH.r,String(st.kick),'right',{d:'K'},hiK?hcol:null);
   if(it&&st.kick>0)U.push({t:'hd',x:0,y:body,w:st.W,h:st.kick,d:'K'});
   if(it)handleModel(st,inV,o.sel?o.sel.c:null).forEach(h=>{const on=hOn(o.hsel,h)||(o.hgrp||[]).some(k=>hOn(k,h));if(h.fixed||!on)return;const hw=h.ax==='x'?13*S:16*S,hh=h.ax==='x'?16*S:12*S;
     U.push({t:'hx',k:h.k,x:h.gx-hw,y:h.gy-hh,w:2*hw,h:2*hh,ci:h.c,pi:h.p,i:h.i,yv:h.y});});
@@ -2688,6 +2718,11 @@ function geom(st,o){
       /* only what shows through the opening: the back panel and the edges are cut at the opening */
       const bx0=Math.max(R[0],b[0][0]),by0=Math.max(R[1],b[0][1]),bx1=Math.min(R[2],b[2][0]),by1=Math.min(R[3],b[2][1]);if(bx1-bx0>1&&by1-by0>1)PV.push({t:'r',x:bx0,y:by0,w:bx1-bx0,h:by1-by0,c:'pvb'});
       q.c.forEach((c,i)=>{const e=clipSeg(c[0],c[1],b[i][0],b[i][1],R[0],R[1],R[2],R[3]);if(e)PV.push({t:'l',x1:e[0],y1:e[1],x2:e[2],y2:e[3],c:'pv'})})});
+  if(o.p3!==false&&p3On()&&!o.bare){const P=p3Par(st),Q=(x,y)=>[P.vx+(x-P.vx)*P.k,P.vy+(y-P.vy)*P.k],W=st.W,H=st.H;
+    if(P.vy<0)PV.push({t:'p',close:1,pts:[[0,0],[W,0],Q(W,0),Q(0,0)],c:'pvT'});
+    if(P.vx<0)PV.push({t:'p',close:1,pts:[[0,0],[0,H],Q(0,H),Q(0,0)],c:'pvS'});
+    if(P.vx>W)PV.push({t:'p',close:1,pts:[[W,0],[W,H],Q(W,H),Q(W,0)],c:'pvS'})}
+  if(st.kick>0)F.unshift({t:'r',x:0,y:st.H-st.kick,w:st.W,h:st.kick,c:'f-kick'});
   const IM=o.bg&&o.bg.src?[{t:'img',x:o.bg.x,y:o.bg.y,w:o.bg.w,h:o.bg.h,src:o.bg.src,o:o.bg.o}]:[];
   return{art:IM.concat(WL,F,PV,ZF,G,A,B,RU),ui:U}}
 
@@ -2708,27 +2743,30 @@ function shift(P,dx,dy){if(!dx&&!dy)return P;return P.map(p=>{const q=Object.ass
   if(p.t==='l'){q.x1+=dx;q.x2+=dx;q.y1+=dy;q.y2+=dy}else if(p.t==='p')q.pts=p.pts.map(a=>[a[0]+dx,a[1]+dy]);else if(p.t==='e'){q.cx+=dx;q.cy+=dy}else{q.x+=dx;q.y+=dy}return q})}
 
 function toSVG(P,S,pal,U,W){
-  const f=v=>+(+v).toFixed(1);
+  const f=v=>+(+v).toFixed(1),SW=S*(pal.lw||1);
   const st={
-    out:`fill="none" stroke="${pal.ink}" stroke-width="${f(1.8*S)}"`,
-    in:`fill="none" stroke="${pal.ink}" stroke-width="${f(S)}"`,
-    fo:`fill="${pal.sheet}" stroke="${pal.ink}" stroke-width="${f(.8*S)}"`,
-    thin:`fill="none" stroke="${pal.ink}" stroke-width="${f(.6*S)}"`,
-    dash:`fill="none" stroke="${pal.mute}" stroke-width="${f(.6*S)}" stroke-dasharray="${f(5*S)} ${f(4*S)}"`,
-    hd:`fill="none" stroke="${pal.ink}" stroke-width="${f(2.2*S)}" stroke-linecap="round"`,
-    dim:`fill="none" stroke="${pal.sub}" stroke-width="${f(.6*S)}"`,
-    pv:`fill="none" stroke="${pal.sub}" stroke-width="${f(.7*S)}"`,
-    pvb:`fill="${pal.tint}" fill-opacity=".55" stroke="${pal.sub}" stroke-width="${f(.7*S)}"`,
-    gd:`fill="none" stroke="${pal.mute}" stroke-opacity=".26" stroke-width="${f(.4*S)}"`,
-    gD:`fill="none" stroke="${pal.mute}" stroke-opacity=".6" stroke-width="${f(.5*S)}"`,
-    rt:`fill="none" stroke="${pal.sub}" stroke-width="${f(.6*S)}"`,
+    out:`fill="none" stroke="${pal.ink}" stroke-width="${f(1.8*SW)}"`,
+    in:`fill="none" stroke="${pal.ink}" stroke-width="${f(SW)}"`,
+    fo:`fill="${pal.cab||pal.sheet}" stroke="${pal.ink}" stroke-width="${f(.8*SW)}"`,
+    thin:`fill="none" stroke="${pal.ink}" stroke-width="${f(.6*SW)}"`,
+    dash:`fill="none" stroke="${pal.mute}" stroke-width="${f(.6*SW)}" stroke-dasharray="${f(5*S)} ${f(4*S)}"`,
+    hd:`fill="none" stroke="${pal.ink}" stroke-width="${f(2.2*SW)}" stroke-linecap="round"`,
+    dim:`fill="none" stroke="${pal.sub}" stroke-width="${f(.6*SW)}"`,
+    pv:`fill="none" stroke="${pal.sub}" stroke-width="${f(.7*SW)}"`,
+    gvf:`fill="${pal.ink}" fill-opacity=".45" stroke="none"`,
+    pvb:`fill="${pal.tint}" fill-opacity=".55" stroke="${pal.sub}" stroke-width="${f(.7*SW)}"`,
+    pvT:`fill="${pal.tint}" fill-opacity=".95" stroke="${pal.ink}" stroke-width="${f(.8*SW)}" stroke-linejoin="round"`,
+    pvS:`fill="${pal.tint}" fill-opacity=".6" stroke="${pal.ink}" stroke-width="${f(.8*SW)}" stroke-linejoin="round"`,
+    gd:`fill="none" stroke="${pal.mute}" stroke-opacity=".26" stroke-width="${f(.4*SW)}"`,
+    gD:`fill="none" stroke="${pal.mute}" stroke-opacity=".6" stroke-width="${f(.5*SW)}"`,
+    rt:`fill="none" stroke="${pal.sub}" stroke-width="${f(.6*SW)}"`,
     rb:`fill="${pal.sheet}" fill-opacity=".9" stroke="none"`,
     hb:`fill="${pal.tint}" fill-opacity=".8" stroke="none"`,
     hbA:`fill="${pal.accent}" fill-opacity=".92" stroke="none"`,
-    gl:`fill="none" stroke="${pal.accent}" stroke-width="${f(1.1*S)}" stroke-dasharray="${f(5*S)} ${f(4*S)}"`,
+    gl:`fill="none" stroke="${pal.accent}" stroke-width="${f(1.1*SW)}" stroke-dasharray="${f(5*S)} ${f(4*S)}"`,
     lk:`fill="${pal.accent}" stroke="none"`,
-    lks:`fill="none" stroke="${pal.accent}" stroke-width="${f(.8*S)}"`,
-    sel:`fill="${pal.accent}" fill-opacity=".14" stroke="${pal.accent}" stroke-width="${f(2*S)}"`};
+    lks:`fill="none" stroke="${pal.accent}" stroke-width="${f(.8*SW)}"`,
+    sel:`fill="${pal.accent}" fill-opacity=".14" stroke="${pal.accent}" stroke-width="${f(2*SW)}"`};
   const an=p=>`fill="none" stroke="${p.col}" stroke-width="${f(p.lw||2.2*S)}" stroke-linecap="${p.dash?'butt':'round'}" stroke-linejoin="round"${p.c==='anh'?' stroke-opacity=".38"':''}${p.dash?` stroke-dasharray="${f(p.dash)} ${f(p.dash*.6)}"`:''}`;
   const sty=p=>p.c==='band'?`fill="${p.col}" fill-opacity="${p.op||.12}" stroke="none"`:p.c==='wl'?`fill="${pal.tint}" fill-opacity=".35" stroke="${pal.mute}" stroke-width="${f(1.1*S)}"`:p.c==='wlf'?`fill="${pal.sheet}" stroke="none"`:p.c==='wlo'?`fill="none" stroke="${pal.sub}" stroke-width="${f(.9*S)}" stroke-dasharray="${f(6*S)} ${f(3*S)}"`:p.c==='wlx'?`fill="none" stroke="#c8372d" stroke-width="${f(1.5*S)}" stroke-dasharray="${f(6*S)} ${f(3*S)}"`:p.c==='zf'?'fill="none" stroke="none"':p.c==='es'?`fill="none" stroke="${p.col||pal.mute}" stroke-width="${f((p.lw||1)*S)}"${p.col?'':' stroke-opacity=".6"'}`:p.c==='dim'&&p.col?`fill="none" stroke="${p.col}" stroke-width="${f(1.6*S)}"`:p.c==='gl'&&p.col?`fill="none" stroke="${p.col}" stroke-width="${f((p.lw||1.3)*S)}" stroke-dasharray="${f(5*S)} ${f(4*S)}"`:p.c==='an'||p.c==='anh'?an(p):p.c==='anf'?`fill="${p.col}" stroke="${p.col}" stroke-width="${f(S)}" stroke-linejoin="round"`:st[p.c]||st.in;
   const NUMF=`font-family="Outfit,'LXGW WenKai TC',sans-serif"`,ZHF=`font-family="'LXGW WenKai TC','Noto Sans TC','PingFang TC',sans-serif"`;
@@ -2737,7 +2775,7 @@ function toSVG(P,S,pal,U,W){
   for(const p of P){
     if(p.t==='l')s+=`<line x1="${f(p.x1)}" y1="${f(p.y1)}" x2="${f(p.x2)}" y2="${f(p.y2)}" ${sty(p)}/>`;
     else if(p.t==='img')s+=`<image x="${f(p.x)}" y="${f(p.y)}" width="${f(p.w)}" height="${f(p.h)}" href="${p.src}" opacity="${p.o}" preserveAspectRatio="none"/>`;
-    else if(p.t==='r'){const fill=p.c.slice(0,2)==='f-'?`fill="${p.c==='f-open'?pal.tint:pal.sheet}"${pal.fa!=null?` fill-opacity="${pal.fa}"`:''}`:sty(p);
+    else if(p.t==='r'){const fill=p.c.slice(0,2)==='f-'?`fill="${p.c==='f-open'?pal.tint:(pal.cab||pal.sheet)}"${pal.fa!=null?` fill-opacity="${pal.fa}"`:''}`:sty(p);
       s+=`<rect x="${f(p.x)}" y="${f(p.y)}" width="${f(p.w)}" height="${f(p.h)}" ${fill}/>`}
     else if(p.t==='p')s+=`<${p.close?'polygon':'polyline'} points="${p.pts.map(a=>f(a[0])+','+f(a[1])).join(' ')}" ${sty(p)}/>`;
     else if(p.t==='e')s+=`<ellipse cx="${f(p.cx)}" cy="${f(p.cy)}" rx="${f(p.rx)}" ry="${f(p.ry)}" ${sty(p)}/>`;
@@ -2925,14 +2963,14 @@ function portH(cw){const ae=document.activeElement,typing=ae&&/^(INPUT|TEXTAREA|
   const m=document.querySelector('main'),nm=document.querySelector('.name'),mh=m.clientHeight||window.innerHeight||700,
     avail=mh-(parseFloat(getComputedStyle(m).paddingTop)||0)-nm.offsetHeight-(parseFloat(getComputedStyle(nm).marginBottom)||0)-$('#topbar').offsetHeight-8,
     np=document.documentElement.classList.contains('npx'),av2=np?avail+$('#topbar').offsetHeight:avail;
-  let h;if(np&&simOn()){h=Math.max(240,Math.min(mh,(window.innerHeight||mh)-(m.getBoundingClientRect().top||0))-100);portC={w:cw,h};return h}
+  let h;if(np&&simOn()){h=Math.max(240,Math.min(mh,(window.innerHeight||mh)-(m.getBoundingClientRect().top||0))-100-saB()-topB());portC={w:cw,h};return h}
   h=clamp(av2-(np?282:300),240,cw*1.6);portC={w:cw,h};return h}
 function drawArt(){
   fixAll(st);
   const sh=$('#sheet'),cw=sh.clientWidth||300,hp=Math.round(LAND.matches?Math.max(160,sh.clientHeight-(parseFloat(getComputedStyle(sh).paddingTop)||0)-2):portH(cw));
   let lay;
   if(drag&&drag.lay){const v=drag.lay.vb,dy=st.H-drag.H0;lay={S:drag.lay.S,vb:[v[0],v[1]+dy,v[2],v[3]]};if(zoom.m)zoom.cy=drag.lay.cy+dy}
-  else lay=layout(st,Math.max(200,cw-2),hp,{x:axOn.x,y:axOn.y,m:multiS(),r:true});
+  else lay=fit92(st,cw,hp,{x:axOn.x,y:axOn.y,m:multiS(),r:true});
   S=lay.S;fullVB=lay.vb;svg.style.height=hp+'px';placeTiles(cw,hp,lay);applyView();
   const k0=Math.max(lay.vb[2]/cw,lay.vb[3]/hp),mx=lay.vb[0]+lay.vb[2]/2,my=lay.vb[1]+lay.vb[3]/2,gbox=multiS()?[lay.vb[0],lay.vb[1],lay.vb[0]+lay.vb[2],lay.vb[1]+lay.vb[3]]:[mx-cw*k0*1.6,my-hp*k0*1.6,mx+cw*k0*1.6,my+hp*k0*1.6];
   const ed=mode==='edit',ds=mode==='draw'&&dtool==='sel',g=geom(st,{S,view,sel:ed&&!multi?sel:null,msel:(ed&&multi)||ds?msel:null,interactive:(ed&&ucat!=='view')||ds,sub:(ed&&multi)||ds,dimCol:sel?sel.c:null,box:gbox,hsel:ed&&!multi&&!cpd?hsel:null,solo:hsolo,ax:axOn,hgrp:ed&&!multi?hgrp:null,acc:pal.accent,zones:czOn(),bg:bgArg(),fsel:mode==='edit'?fsel:null});
@@ -3043,11 +3081,12 @@ function renderEditor(){
   const ddm=(k,L,cu)=>ddOpen===k?`<div class="ddm" role="menu">${L.map(x=>`<button data-ddv="${k}:${x[0]}" aria-pressed="${x[0]===cu}">${x[1]}</button>`).join('')}</div>`:'';
   const stp=(n,u)=>`<span class="stp"><button data-act="dec" aria-label="減少">−</button><input data-f="n" inputmode="numeric" maxlength="2" value="${n}" aria-label="${u}數"><em>${u}</em><button data-act="inc" aria-label="增加">＋</button></span>`;
   const pullDD=x=>{const dr=x.t==='door',pu=x.pull||'bar',cu=pu==='groove'?'g'+(x.gp||(dr?'s':'t')):pu,NM={bar:'把手',gs:'取手縫・側',gt:'取手縫・上',gb:'取手縫・下',none:'無把手'};
-    return{b:ddb('pull',NM[cu]||'把手')+(pu==='groove'?`<label class="gwi">縫<input data-gw inputmode="numeric" maxlength="3" value="${x.gw||30}" aria-label="取手縫寬度"></label>`:''),m:ddm('pull',[['bar','把手'],...(dr?[['gs','取手縫・開門側']]:[]),['gt','取手縫・上方'],['gb','取手縫・下方'],['none','無把手']],cu)}};
+    return{b:ddb('pull',NM[cu]||'把手')+(pu==='groove'?`<label class="gwi">縫<input data-gw inputmode="numeric" maxlength="3" value="${x.gw||22}" aria-label="取手縫寬度"></label>`:''),m:ddm('pull',[['bar','把手'],...(dr?[['gs','取手縫・開門側']]:[]),['gt','取手縫・上方'],['gb','取手縫・下方'],['none','無把手']],cu)}};
   const fxDD=x=>({b:ddb('fx',x.fx?'固定層板':'活動層板'),m:ddm('fx',[['0','活動層板'],['1','固定層板']],x.fx?'1':'0')});
   if(PG==='c'){const x=inVw?o.s:p,cl=clip&&clip.v===view;let h='';
     if(!whole){const TL=inVw?Object.entries(INS):[['door','門片'],['drawer','抽屜'],['open','層板'],['blank','封板']],cu=inVw?'':(p.t==='drawer'?'drawer':'');
       h+=cr('改成',TL.map(t=>`<button data-act="type" data-v="${t[0]}" aria-pressed="${t[0]===cu}">${t[1]}</button>`).join(''));
+      if(!inVw&&p.t==='drawer'){const P=pullDD(p);h+=cr('把手',P.b,'op')+P.m}
       h+=cr('編輯',`<button data-xa="half">分成兩個</button><button data-xa="del" class="warn">刪除</button>`);
       ed.innerHTML=`<div class="ed cp">${edt()}${h}</div>`;$('#frow').classList.add('cpx');return}
     const TL=inVw?[['shelf','層板'],['rod','吊衣桿'],['idrawer','內抽'],['empty','空格']]:[['door','門片'],['drawer','抽屜'],['open','層板'],['empty','空櫃'],['blank','封板']],
@@ -4856,7 +4895,7 @@ function npQs(id){const a=qFind(id),x=a?qState(a):{dis:true};return x.on?'act':x
 function cellPicked(){return mode==='edit'&&!multi&&!isFree()&&!hsel&&!!selObj()&&!(sel&&sel.g!=null)}
 function npKeys(){const P=q=>$(q).getAttribute('aria-pressed')==='true',sp=cellPicked()||(!!cpd&&cpd.k!=='mv');
   if(npG==='cab')return[sp?{t:'直分隔',i:npIc('<path d="M12 4v16"/>'),s:npQs('vsplit')}:{t:'',s:'hide'},sp?{t:'橫分隔',i:npIc('<path d="M4 12h16"/>'),s:npQs('hsplit')}:{t:'',s:'hide'},{t:'刪除',i:npIc('<path d="M9 5h9a2 2 0 012 2v10a2 2 0 01-2 2H9l-6-7zM12.500 9.500l5 5M17.500 9.500l-5 5"/>'),s:npQs('del2')},
-    {t:'編輯',i:npIc('<path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/>'),s:edOpen?'act':'on'},{t:'多選',i:npIc('<rect x="4" y="8" width="12" height="12" rx="2"/><path d="M8 8V6a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2h-2"/>'),s:multi?'act':npQs('multi')},{t:'重做',i:npIc('<path d="M15 6l4.500 4.500L15 15M19.500 10.500H10a4.500 4.500 0 000 9h3"/>'),s:npQs('redo')}];
+    {t:'編輯',i:npIc('<path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/>'),s:edOpen?'act':'on'},lnPicked()?{t:'',s:'hide'}:{t:'多選',i:npIc('<rect x="4" y="8" width="12" height="12" rx="2"/><path d="M8 8V6a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2h-2"/>'),s:multi?'act':npQs('multi')},{t:'重做',i:npIc('<path d="M15 6l4.500 4.500L15 15M19.500 10.500H10a4.500 4.500 0 000 9h3"/>'),s:npQs('redo')}];
   if(npG==='mark'){const T=(t,l)=>({t:l,i:npTi(t),s:tool===t?'act':'on'});return[T('line','直線'),T('rect','方框'),T('dim','量尺'),T('text','文字'),T('circle','圓形'),{t:'更多',i:npIc('<circle cx="6" cy="12" r="1.300"/><circle cx="12" cy="12" r="1.300"/><circle cx="18" cy="12" r="1.300"/>'),s:mkMore?'act':'on'}]}
   const lk=$('#cLock'),io=$('#cIO');
   return[0,1,2,3,4,5].map(()=>({t:'',s:'hide'}))}
@@ -4914,11 +4953,11 @@ function npSync(){if(!npOn()){npSig='';return}npG=npG||'view';const pad=$('#nPad
   {const ed=$('#editor');if(what==='multi'){if(ed.parentNode!==am)am.appendChild(ed);if(fr.parentNode!==am)am.appendChild(fr)}else if(what!=='sel'){if(fr.parentNode===am)pn.insertBefore(fr,$('#drawbar'));if(ed.parentNode===am)pn.appendChild(ed)}}
   if(am.hidden!==!what)am.hidden=!what;{const hp=!!what&&!simOn();if(pad.hidden!==hp)pad.hidden=hp;pad.style.visibility=''}
   const W=pad.clientWidth||$('#nRul').clientWidth||350,K=npKeys(),R=npRingSt(),sig=W+'|'+fineOn+'|'+npG+'|'+K.map(k=>k.t+k.s).join(',')+'|'+R.map(k=>k.t+k.s+(k.m||'')).join(',')+'|'+simOn();
-  if(sig!==npSig&&!what){npSig=sig;npDraw(W,K,R);
+  if(sig!==npSig&&(!what||simOn())){npSig=sig;npDraw(W,K,R);
     pad.querySelectorAll('.nk').forEach((b,i)=>{const k=K[i];b.dataset.s=k.s;b.className='nk'+(k.n?' num':'');b.innerHTML=k.h||((k.i||'')+k.t);b.setAttribute('aria-disabled',k.s==='off');b.style.visibility=k.s==='hide'?'hidden':'';if(k.a)b.setAttribute('aria-label',k.a);else b.removeAttribute('aria-label');if(npG!=='view')b.setAttribute('aria-pressed',k.s==='act');else b.removeAttribute('aria-pressed')});
     [['#nSel',0],['#nBack',1],['#nMove',2],['#nView',3]].forEach(x=>{const b=$(x[0]),k=R[x[1]];b.dataset.s=k.s;b.dataset.m=k.m||'';b.textContent=k.t;if(k.a)b.setAttribute('aria-label',k.a)});
     document.querySelectorAll('#nGrp [data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===npG))}
-  else if(what)npSig='';
+  else if(what&&!simOn())npSig='';
   npRul($('#nRul').clientWidth||W)}
 $('#nGrp').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=b.dataset.g;npAuto=false;edOpen=false;mkMore=false;
   if(g==='mark'){if(mode!=='mark')setCat('mark');else render();return}
@@ -4949,8 +4988,12 @@ var SZLK0='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 
 /* ===== (26) 檢視 › 格子寫尺寸 (same switch the size page used to have) ===== */
 $('#rulBtn').onclick=()=>{const on=!rulOn();vpSet('rul',on);$('#rulBtn').setAttribute('aria-pressed',on);render();toast(on?'顯示左邊和下面的刻度':'刻度已關閉（再按一次打開）')};{const b=$('#rulBtn');if(b)b.setAttribute('aria-pressed',rulOn())}
-$('#p3Btn').onclick=()=>{const on=!p3On();vpSet('p3',on);$('#p3Btn').setAttribute('aria-pressed',on);render();toast(on?'立體：開放格和櫃內畫出深度（視高 '+eyeH()/10+' 公分）':'立體已關閉')};
-{const b=$('#p3Btn');if(b)b.setAttribute('aria-pressed',p3On())}
+const P3N={f:'正面',l:'左斜',r:'右斜'};
+function p3Sync(){const b=$('#p3Btn');if(!b)return;const on=p3On();b.setAttribute('aria-pressed',on);b.textContent=on?'立體 '+P3N[p3Ang()]:'立體'}
+$('#p3Btn').onclick=()=>{const on=p3On(),a=p3Ang(),seq=['f','l','r'];let nx=null;if(!on)nx='f';else if(a!=='r')nx=seq[seq.indexOf(a)+1];
+  vpSet('p3',!!nx);if(nx)try{localStorage.setItem('sc-cab-p3a',nx)}catch(e){}p3Sync();render();
+  toast(!nx?'立體已關閉':'立體・'+P3N[nx]+'（視高 '+eyeH()/10+' 公分）'+(nx==='f'?'。比視高矮的櫃子看得到上板':'')+'。再按一次：'+(nx==='r'?'關閉':P3N[seq[seq.indexOf(nx)+1]]))};
+p3Sync();
 const EYES=[1700,1500,1200,1000];function eyeSync(){const b=$('#eyeBtn');if(b)b.textContent='視高 '+eyeH()/10}eyeSync();
 $('#eyeBtn').onclick=()=>{const i=EYES.indexOf(eyeH()),v=EYES[(i+1)%EYES.length];try{localStorage.setItem('sc-cab-eye',v)}catch(e){}eyeSync();render();toast('立體的視高：'+v/10+' 公分（站著約 170、坐著約 120）')};
 $('#swBtn').onclick=()=>{const on=!swingOn();vpSet('swing',on);$('#swBtn').setAttribute('aria-pressed',on);render();toast(on?'門片畫出開門方向的斜線':'門片不畫開門斜線')};{const b=$('#swBtn');if(b)b.setAttribute('aria-pressed',swingOn())}
@@ -5006,7 +5049,7 @@ function pvMk(){if(pvEl)return pvEl;const o=document.createElement('div');o.id='
 function pvSync(){const o=pvMk(),on=!!st&&npOn()&&!!vbNow&&!szw;if(!on){if(!o.hidden)o.hidden=true;return}
   const r=svg.getBoundingClientRect();if(!r.width||!r.height){o.hidden=true;return}
   o.hidden=false;o.style.left=r.left+'px';o.style.top=r.top+'px';o.style.width=r.width+'px';o.style.setProperty('--ph',Math.max(120,Math.min(r.bottom,window.innerHeight)-r.top)+'px');
-  {const fb=$('#pvFine');fb.hidden=!simOn();fb.setAttribute('aria-pressed',simOn()?document.documentElement.classList.contains('jogOpen'):fineOn);fb.classList.toggle('dis',!cur.on);const ib=$('#pvIO'),t=view==='in'?'櫃內':'櫃外';if(ib.textContent!==t)ib.textContent=t;ib.setAttribute('aria-pressed',view==='in');ib.setAttribute('aria-label','現在是'+t+'，點一下切換到'+(view==='in'?'櫃外':'櫃內'));ib.classList.toggle('dis',isFree())}
+  {const fb=$('#pvFine');fb.hidden=!simOn();fb.setAttribute('aria-pressed',simOn()?document.documentElement.classList.contains('jogOpen'):fineOn);fb.classList.toggle('dis',!cur.on);const ib=$('#pvIO'),t=view==='in'?'櫃內':'櫃外';if(ib.dataset.v!==t){ib.dataset.v=t;ib.innerHTML='<span class="io"><i class="'+(view==='in'?'':'on')+'">櫃外</i><em>｜</em><i class="'+(view==='in'?'on':'')+'">櫃內</i></span>'}ib.setAttribute('aria-pressed',view==='in');ib.setAttribute('aria-label','現在是'+t+'，點一下切換到'+(view==='in'?'櫃外':'櫃內'));ib.classList.toggle('dis',isFree())}
   o.querySelectorAll('[data-pz]').forEach(b=>{const t=$({in:'#cZin',out:'#cZout',reset:'#cZreset'}[b.dataset.pz]);b.classList.toggle('dis',!!t.disabled)});
   const m=$('#pvM'),mk=mode==='mark';m.hidden=!mk;
   if(mk){o.querySelectorAll('[data-pc]').forEach(b=>{const x=document.querySelector('#colors [data-col="'+b.dataset.pc+'"]');b.setAttribute('aria-pressed',!!x&&x.getAttribute('aria-pressed')==='true')});
@@ -5177,12 +5220,12 @@ $('#simBtn').onclick=()=>{const on=!simOn();try{localStorage.setItem('sc-cab-sim
 
 /* ===== (30) 把手／取手縫／無把手, 等分, size-page rows ===== */
 var eqN=2,eqDir='y',szOpen=null,edHome=null;
-function gvDoor(f,ox,y,h,p){const G=Math.min(p.gw||30,f.w*.25,h*.25),gp=p.gp||'s',R=[],A2=[];
-  if(gp==='t'){R.push({t:'r',x:f.x,y,w:f.w,h:G,c:'f-open'});A2.push({t:'l',x1:f.x,y1:y+G,x2:f.x+f.w,y2:y+G,c:'in'})}
-  else if(gp==='b'){R.push({t:'r',x:f.x,y:y+h-G,w:f.w,h:G,c:'f-open'});A2.push({t:'l',x1:f.x,y1:y+h-G,x2:f.x+f.w,y2:y+h-G,c:'in'})}
-  else{const lft=Math.abs(ox-f.x)<.5,x0=lft?f.x:ox-G,xl=lft?f.x+G:ox-G;R.push({t:'r',x:x0,y,w:G,h,c:'f-open'});A2.push({t:'l',x1:xl,y1:y,x2:xl,y2:y+h,c:'in'})}
+function gvDoor(f,ox,y,h,p){const G=Math.min(p.gw||22,f.w*.25,h*.25),gp=p.gp||'s',R=[],A2=[];
+  if(gp==='t'){R.push({t:'r',x:f.x,y,w:f.w,h:G,c:'gvf'});A2.push({t:'l',x1:f.x,y1:y+G,x2:f.x+f.w,y2:y+G,c:'in'})}
+  else if(gp==='b'){R.push({t:'r',x:f.x,y:y+h-G,w:f.w,h:G,c:'gvf'});A2.push({t:'l',x1:f.x,y1:y+h-G,x2:f.x+f.w,y2:y+h-G,c:'in'})}
+  else{const lft=Math.abs(ox-f.x)<.5,x0=lft?f.x:ox-G,xl=lft?f.x+G:ox-G;R.push({t:'r',x:x0,y,w:G,h,c:'gvf'});A2.push({t:'l',x1:xl,y1:y,x2:xl,y2:y+h,c:'in'})}
   return{f:R,a:A2}}
-function gvDrawer(x,y,w,dh,p){const G=Math.min(p.gw||30,dh*.3),b=p.gp==='b';return{f:[{t:'r',x,y:b?y+dh-G:y,w,h:G,c:'f-open'}],a:[{t:'l',x1:x,y1:b?y+dh-G:y+G,x2:x+w,y2:b?y+dh-G:y+G,c:'in'}]}}
+function gvDrawer(x,y,w,dh,p){const G=Math.min(p.gw||22,dh*.3),b=p.gp==='b';return{f:[{t:'r',x,y:b?y+dh-G:y,w,h:G,c:'gvf'}],a:[{t:'l',x1:x,y1:b?y+dh-G:y+G,x2:x+w,y2:b?y+dh-G:y+G,c:'in'}]}}
 let ddOpen=null,ddSig='';
 function cellAx(){if(isFree()||!sel)return'';const o=selObj();if(!o)return'';
   if(sel.k!=null)return`<p class="cxh">動作</p><div class="cxa"><button data-xa="half">分成兩個</button><button data-xa="del" class="warn">刪除</button></div>`;
@@ -5198,7 +5241,7 @@ function cellX(){if(isFree()||!sel||sel.k!=null)return'';const o=selObj();if(!o)
   if(!inV&&(x.t==='door'||x.t==='drawer')){const pu=x.pull||'bar';
     s+=`<p class="cxh">把手</p><div class="seg" role="group">${[['bar','把手'],['groove','取手縫'],['none','無把手']].map(a=>`<button data-pull="${a[0]}" aria-pressed="${pu===a[0]}">${a[1]}</button>`).join('')}</div>`;
     if(pu==='groove'){const gp=x.gp||(x.t==='door'?'s':'t'),L=x.t==='door'?[['s','開門側'],['t','上方'],['b','下方']]:[['t','上方'],['b','下方']];
-      s+=`<div class="seg cxg" role="group">${L.map(a=>`<button data-gp="${a[0]}" aria-pressed="${gp===a[0]}">${a[1]}</button>`).join('')}<label class="cxw">縫寬<input data-gw inputmode="numeric" maxlength="3" value="${x.gw||30}" aria-label="取手縫寬度"></label></div>`}}
+      s+=`<div class="seg cxg" role="group">${L.map(a=>`<button data-gp="${a[0]}" aria-pressed="${gp===a[0]}">${a[1]}</button>`).join('')}<label class="cxw">縫寬<input data-gw inputmode="numeric" maxlength="3" value="${x.gw||22}" aria-label="取手縫寬度"></label></div>`}}
   {const sx=inV?(x.t==='shelf'&&x.n>0?x:null):(x.t==='open'&&x.n>0?x:null);if(sx)s+=`<p class="cxh">層板</p><div class="seg" role="group"><button data-fx="0" aria-pressed="${!sx.fx}">活動層板</button><button data-fx="1" aria-pressed="${!!sx.fx}">固定層板</button></div>`}
   const d=inV?'y':eqDir;
   s+=`<p class="cxh">等分</p>${inV?'':`<div class="seg" role="group"><button data-eqd="y" aria-pressed="${d==='y'}">上下</button><button data-eqd="x" aria-pressed="${d==='x'}">左右（整區）</button></div>`}<div class="cxn eqs"><span class="step"><button data-eqs="-1" aria-label="少一份">−</button><b>${eqN}</b><button data-eqs="1" aria-label="多一份">＋</button></span><button data-eqn="${eqN}" class="eqgo">分成 ${eqN} 份</button></div>`;
@@ -5213,7 +5256,7 @@ function eqSplit(d,n){const o=selObj();if(!o||isFree()||!sel||sel.k!=null)return
   L.splice(i,1,...hs.map(h=>{const c=JSON.parse(JSON.stringify(x));c.h=h;delete c.gs;c.n=cnt(c.t);if(c.ins)fit(c.ins,'h',h);return c}));
   render();toast(`已上下分成 ${n} 格，每格 ${hs[0]}${hs[0]!==hs[n-1]?'～'+hs[n-1]:''}`)}
 function pullSet(k,v){const o=selObj();if(!o||!sel||sel.k!=null||view==='in')return;const x=o.p;if(x.t!=='door'&&x.t!=='drawer')return;
-  if(k==='pull'){if((x.pull||'bar')===v)return;push();if(v==='bar'){delete x.pull;delete x.gp;delete x.gw}else{x.pull=v;if(v==='groove'){x.gp=x.gp||(x.t==='door'?'s':'t');x.gw=x.gw||30}else{delete x.gp;delete x.gw}}}
+  if(k==='pull'){if((x.pull||'bar')===v)return;push();if(v==='bar'){delete x.pull;delete x.gp;delete x.gw}else{x.pull=v;if(v==='groove'){x.gp=x.gp||(x.t==='door'?'s':'t');x.gw=x.gw||22}else{delete x.gp;delete x.gw}}}
   else if(k==='gp'){if(x.gp===v)return;push();x.gp=v}
   else if(k==='gw'){const w=clamp(Math.round(num(v,30)),5,120);if(w===x.gw)return;push();x.gw=w}
   render()}
@@ -5228,7 +5271,7 @@ $('#editor').addEventListener('click',e=>{const d=e.target.closest('[data-dd]');
   if(k==='door'){const p=o.p,n=x==='2'?2:1,h=x==='1R'?'R':'L';if(p.t==='door'&&!(p.n===n&&(n===2||p.hinge===h))){push();p.n=n;if(n===1)p.hinge=h}render();return}
   if(k==='pull'){const q=o.p;if(view==='in'||(q.t!=='door'&&q.t!=='drawer')){render();return}const want=x[0]==='g'&&x.length===2?{pull:'groove',gp:x[1]}:{pull:x};const now=q.pull||'bar';
     if(want.pull===now&&(!want.gp||want.gp===(q.gp||(q.t==='door'?'s':'t')))){render();return}push();
-    if(want.pull==='bar'){delete q.pull;delete q.gp;delete q.gw}else if(want.pull==='none'){q.pull='none';delete q.gp;delete q.gw}else{q.pull='groove';q.gp=want.gp;q.gw=q.gw||30}render();return}
+    if(want.pull==='bar'){delete q.pull;delete q.gp;delete q.gw}else if(want.pull==='none'){q.pull='none';delete q.gp;delete q.gw}else{q.pull='groove';q.gp=want.gp;q.gw=q.gw||22}render();return}
   if(k==='fx'){const q=view==='in'?o.s:o.p,on=x==='1';if(!!q.fx!==on){push();if(on)q.fx=true;else delete q.fx;toast(on?'改成固定層板（圖上不畫目玉）':'改成活動層板（圖上畫出目玉）')}render();return}
   if(k==='eqd'){eqDir=x==='x'?'x':'y';render();return}
   if(k==='zone'){act(x);return}
@@ -5359,7 +5402,7 @@ let flKey=FLK,FL=flLoad(FLK),flArr=false,flWas=false,flSel=null;
 function flSwap(){const k=LAND.matches?FLK:FLK+'-p';if(k!==flKey){flKey=k;FL=flLoad(k)}}
 function jogOpen(){return vpGet('jog',false)}
 function flOn(){return npOn()&&(LAND.matches||simOn())}
-function flTop(){if(!LAND.matches)return 4;try{return window.self!==window.top?76:4}catch(e){return 76}}
+function flTop(){return 4}
 const NKN={l0:'直分隔',l1:'橫分隔',l2:'刪除',r0:'編輯',r1:'多選',r2:'重做'};
 const nkEl=k=>$('#nPad .nk[data-nk="'+k+'"]');
 /* id, name, element, base size, default spot */
@@ -5609,6 +5652,8 @@ let tapLast=null;
 function tapPick(P,ev){const now=performance.now();
   /* the second tap of a double tap belongs to the 點兩下 gesture, not to picking */
   if(ev&&tapLast&&now-tapLast.t<380&&Math.hypot(ev.clientX-tapLast.x,ev.clientY-tapLast.y)<30){tapLast=null;return}tapLast=ev?{t:now,x:ev.clientX,y:ev.clientY}:null;
+  /* (91) a tap on a dimension number opens it for typing */
+  if(ev&&mode==='edit'&&!multi&&!isFree()){const de=dimHit(ev.clientX,ev.clientY);if(de){tapLast=null;cur.tp=null;cur.dm=null;cur.fine=false;openDim(de);tipSync();return}}
   const t=tgtAt(P,10*S/zoom.z);cur.tp=null;cur.dm=null;cur.fine=false;
   if(!t||!t.t){const had=!!(sel||hsel);cur.x=P.x;cur.y=P.y;if(had){closeDim(true);hsel=null;hgrp=[];hsolo=false;sel=null;zOps=false;render()}else drawCur();return}
   if(t.t==='l'){if(t.ax==='x'){cur.x=t.v;cur.y=P.y}else{cur.y=t.v;cur.x=P.x}}else{cur.x=P.x;cur.y=P.y}
@@ -5946,7 +5991,83 @@ for(let i=0;i<drwN;i++)DRWL.push(mkDrw(i));
 window.DRWS=()=>DRWL.map(a=>({k:a.k,n:a.n,el:a.el}));
 window.drwAdd=()=>{if(DRWL.length>=4){toast('最多 4 個抽屜');return}DRWL.push(mkDrw(DRWL.length));try{localStorage.setItem('sc-cab-drw-count',String(DRWL.length))}catch(e){}toast('已新增第 '+DRWL.length+' 個抽屜，可以各自移動；打開後按「編輯」放按鍵')};
 window.drwDel=()=>{if(DRWL.length<2)return;const a=DRWL.pop();a.kill();try{localStorage.setItem('sc-cab-drw-count',String(DRWL.length));if(FL&&FL[a.k]){delete FL[a.k];flSave()}}catch(e){}try{flPlace()}catch(e){}};
+
+/* ===== (91) 上手：點尺寸數字直接改、選到線只留用得到的鍵、操作提示、第一次開啟的說明 ===== */
+function lnPicked(){return mode==='edit'&&!multi&&(!!hsel||!!(sel&&sel.g!=null&&selObj()))}
+function dimHit(x,y){let best=null,bd=1e9;document.querySelectorAll('#ui [data-d]').forEach(el=>{const r=el.getBoundingClientRect();if(!r.width&&!r.height)return;const p=7;if(x<r.left-p||x>r.right+p||y<r.top-p||y>r.bottom+p)return;const d=Math.hypot(x-(r.left+r.right)/2,y-(r.top+r.bottom)/2);if(d<bd){bd=d;best=el}});return best}
+var tip91El=null,tip91Sig='',tip91T=0;
+function tipOn(){try{return localStorage.getItem('sc-cab-tips')!=='0'}catch(e){return true}}
+function tipState(){if(!st||szw||LAND.matches)return['',''];
+  if(dimEd)return['dim','輸入新尺寸，按鍵盤「完成」就套用'];
+  if(isFree())return['',''];
+  if(mode==='mark')return['mark','<b>標註</b>：選工具後，在圖上按住拖曳就畫出來'];
+  if(mode!=='edit')return['',''];
+  if(cpd)return['cpd'+cpd.k,cpd.k==='mv'?'拖動或移準星到新位置，再按 <b>確定</b>':'把準星移到要分的位置，再按 <b>確定</b>'];
+  {const am=$('#actm');if(am&&!am.hidden)return['','']}
+  if(multi)return['multi','繼續點格子加選，下面可合併、均分'];
+  
+  if(selObj())return['',''];
+  let blank=false;try{blank=isBlank()}catch(e){}
+  return blank?['blank','<b>點一下櫃體</b>，下面選「＋立板／＋橫隔」開始分格']:['','']}
+function tipPlace(){const t=tip91El;if(!t)return;const vh=window.innerHeight;
+  if(LAND.matches){t.style.top='46px';t.style.bottom='auto';return}
+  let top=vh;['#actm','#nRul','#nPad .nk','#nSel','#nBack','#cOv .ovt','#frow'].forEach(q=>{document.querySelectorAll(q).forEach(e=>{if(e.hidden)return;const cs=getComputedStyle(e);if(cs.visibility==='hidden'||cs.display==='none'||+cs.opacity===0)return;const r=e.getBoundingClientRect();if(r.height>4&&r.width>60&&r.top>vh*.4)top=Math.min(top,r.top)})});
+  t.style.top='auto';t.style.bottom=Math.round(vh-top+4)+'px'}
+function tipSync(){if(!tip91El){tip91El=document.createElement('div');tip91El.id='tip91';tip91El.setAttribute('role','status');document.body.appendChild(tip91El)}
+  const t=tip91El,s=tipOn()&&!document.querySelector('#coach91:not([hidden])')?tipState():['',''];
+  if(s[0]===tip91Sig)return;tip91Sig=s[0];clearTimeout(tip91T);
+  if(!s[0]){t.classList.remove('on');return}
+  t.innerHTML=s[1];tipPlace();t.classList.add('on');setTimeout(tipPlace,80);setTimeout(tipPlace,400);
+  tip91T=setTimeout(()=>t.classList.remove('on'),s[0]==='idle'||s[0]==='blank'?9000:6000)}
+/* a line always opens the light way (distances + 刪除／編輯), also when a cell's panel was open just before */
+{const _pt=pickTarget;pickTarget=function(t){if(t&&t.t==='l'&&edOpen==='sel')edOpen=false;return _pt.apply(this,arguments)};
+ const _np=npSync;npSync=function(){const r=_np.apply(this,arguments);try{tipSync()}catch(e){}return r};
+ const _cd=closeDim;closeDim=function(){const r=_cd.apply(this,arguments);try{tipSync()}catch(e){}return r};
+ const tb=$('#tipBtn');if(tb){tb.setAttribute('aria-pressed',tipOn());tb.onclick=()=>{const on=!tipOn();try{localStorage.setItem('sc-cab-tips',on?'1':'0')}catch(e){}tb.setAttribute('aria-pressed',on);tip91Sig='~';tipSync();toast(on?'操作提示開啟：圖面下方會用一行小字告訴你現在可以做什麼':'操作提示已關閉')}}
+ window.addEventListener('resize',()=>setTimeout(tipPlace,120));
+ /* first visit: four lines on how this works */
+ let seen=true;try{seen=localStorage.getItem('sc-cab-coach91')==='1'}catch(e){}
+ const coach=()=>{if($('#coach91'))return;const o=document.createElement('div');o.id='coach91';
+   o.innerHTML='<div class="cc" role="dialog" aria-label="怎麼操作"><h3>點什麼，就改什麼</h3><ul>'+
+   '<li><svg viewBox="0 0 28 28"><rect x="5" y="4" width="18" height="20" rx="1"/><path d="M14 4v20"/><circle cx="9.5" cy="14" r="2.2"/></svg><span><b>點一格</b>：下面出現門片、抽屜、層板和分格的選項</span></li>'+
+   '<li><svg viewBox="0 0 28 28"><path d="M14 4v20M6 14h5M22 14h-5M8.5 11.500L6 14l2.500 2.500M19.500 11.500L22 14l-2.500 2.500"/></svg><span><b>點一條線</b>：改它到兩邊的距離，或按住直接拖</span></li>'+
+   '<li><svg viewBox="0 0 28 28"><path d="M4 9v10M24 9v10M4 14h5M24 14h-5"/><rect x="9.5" y="9.500" width="9" height="9" rx="1.5" stroke-dasharray="2 2"/></svg><span><b>點尺寸數字</b>：直接輸入新的尺寸</span></li>'+
+   '<li><svg viewBox="0 0 28 28"><circle cx="10" cy="17" r="3"/><circle cx="19" cy="10" r="3"/><path d="M6 23l-2 2M23 5l2-2"/></svg><span><b>兩指</b>縮放、移動畫面；點空白處取消選取</span></li>'+
+   '</ul><button type="button">開始使用</button></div>';
+   document.body.appendChild(o);o.querySelector('button').onclick=()=>{o.remove();try{localStorage.setItem('sc-cab-coach91','1')}catch(e){}tip91Sig='~';tipSync()}};
+ if(!seen)setTimeout(()=>{if(!document.querySelector('#nwBox:not([hidden]),#szw:not([hidden]),#stylePop:not([hidden])'))coach()},700);
+ const xh=$('#xHelp');if(xh)xh.addEventListener('click',()=>{try{localStorage.setItem('sc-cab-coach91','1')}catch(e){}});
+ setTimeout(()=>{try{tipSync()}catch(e){}},900)}
+
+/* ===== (92) 開啟畫面整理：上下各一條實心的列，圖面和刻度只在中間；按鍵不再壓在刻度上 ===== */
+var saB92=null;
+function saB(){if(saB92!=null)return saB92;try{const d=document.createElement('div');d.style.cssText='position:fixed;left:0;bottom:0;width:0;height:env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none';document.body.appendChild(d);saB92=Math.round(d.getBoundingClientRect().height)||0;d.remove()}catch(e){saB92=0}return saB92}
+{const b=document.createElement('div');b.id='bbar92';b.setAttribute('aria-hidden','true');document.body.appendChild(b);
+ window.addEventListener('orientationchange',()=>{saB92=null});window.addEventListener('resize',()=>{saB92=null})}
+function topB(){let b=0;try{const r=document.querySelector('.name').getBoundingClientRect();b=Math.max(0,Math.round(r.bottom))}catch(e){}document.documentElement.style.setProperty('--tb92',b+'px');return b}
+/* upright: the cabinet sits in the part of the paper that stays free — under the status bar, above where the distance row and the keys of a picked line come up */
+function fit92(s,cw,hp,o){const W=Math.max(200,cw-2);
+  if(o.m||!document.documentElement.classList.contains('npx'))return layout(s,W,hp,o);
+  if(LAND.matches){/* sideways: the cabinet keeps to the left, the right 300 is where the panel and the keys are */
+    const Wl=W-300;if(Wl<240)return layout(s,W,hp,o);const Tl=20,hl=Math.max(160,hp-Tl),lay=layout(s,Wl,hl,o),v=lay.vb,k=Math.max(v[2]/Wl,v[3]/hl),cx=v[0]+v[2]/2,cy=v[1]+v[3]/2;lay.vb=[cx-k*Wl/2,cy-k*(hl/2+Tl),k*W,k*hp];return lay}
+  if(!simOn())return layout(s,W,hp,o);
+  const T=56,R0=Math.min(140,Math.round(hp*.26)),full=layout(s,W,hp,o),kf=Math.max(full.vb[2]/W,full.vb[3]/hp);let lay=null,he=0,k=0;
+  /* keep the size the full paper would give; give up bottom room before the drawing gets smaller */
+  for(const R of[R0,R0*.66,R0*.33,0]){he=Math.max(200,hp-T-R);lay=layout(s,W,he,o);k=Math.max(lay.vb[2]/W,lay.vb[3]/he);if(k<=kf*1.05)break}
+  const v=lay.vb,cx=v[0]+v[2]/2,cy=v[1]+v[3]/2;
+  lay.vb=[cx-k*W/2,cy-k*(he/2+T),k*W,k*hp];return lay}
 })();
+</script>
+<script>
+/* ===== 2026-11-12 ☰ 平面圖入口：開啟另外的「平面圖｜三川工方」；樣子跟選單裡其他按鍵一樣 ===== */
+(function(){const a=document.getElementById('tbPlan');if(!a)return;
+ const P=['backgroundColor','color','borderTop','borderRight','borderBottom','borderLeft','borderRadius','boxShadow','paddingTop','paddingRight','paddingBottom','paddingLeft','fontFamily','fontSize','fontWeight','letterSpacing','minHeight','height','lineHeight','margin','justifyContent','textAlign'];
+ const cs0=document.createElement('style');cs0.textContent='html.npx.hmOpen #topbar{flex-wrap:nowrap!important}html.npx.hmOpen #topbar>*{flex-shrink:0!important}';document.head.appendChild(cs0);
+ function sync(){const r=document.querySelector('#topbar #tbCut')||document.querySelector('#topbar button');if(!r)return;
+   const cs=getComputedStyle(r);P.forEach(k=>{a.style[k]=cs[k]});a.style.order=(parseInt(cs.order)||0)+1}
+ new MutationObserver(()=>{if(document.documentElement.classList.contains('hmOpen'))setTimeout(sync,0)}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+ a.addEventListener('click',()=>{setTimeout(()=>{try{document.getElementById('hmBtn').getAttribute('aria-expanded')==='true'&&document.getElementById('hmBtn').click()}catch(e){}},0)});
+ setTimeout(sync,300)})();
 </script>
 </body>
 </html>
