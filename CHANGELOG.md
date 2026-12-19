@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-19 EMS 選單「記事本」轉頁
+
+- 新增 `notes/index.html`：LINE 選單開 liff.line.me/2012849803-OzyAL2BU/notes/ → LINE 登入拿身分 → 問 EMS（POST /api/site-open）本人的記事本網址 → 轉過去。只轉到 ems-line.onrender.com/site。
+- 沒動櫃體圖本身、elevation/、3d/。要先上這頁，EMS 那邊再上線。
+
 ## 2026-10-16 櫃體點區域編輯
 
 - 改為區域優先；集中新增、配置、清空、多選合併／均分與配色入口。
